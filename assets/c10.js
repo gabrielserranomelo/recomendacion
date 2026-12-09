@@ -22,7 +22,7 @@
     signin: { h: "Sign in", sec: "Section", doc: "Document number", go: "Enter", offline: "Continue without signing in",
       bad: "We could not find you for this recommendation. Check your section and document number. If it is still wrong, tell your teacher.",
       net: "Could not reach the server. You can continue without signing in: your work is saved in this browser, and you can still download the PDF, but your teacher will not see your progress.",
-      notready: "This page is not open yet. Try again later.", name: "Your full name" },
+      notready: "This page is not open yet. Try again later.", name: "Your full name", start: "Start", local: "Your work is saved in this browser, on this device. Use the same device and browser until you download your PDF.", hOff: "Start here" },
     hello: (n) => "Welcome, " + n.split(" ")[0] + ".",
     noPaste: "Pasting and copying are turned off here: write it in your own words.",
     capLine: (c) => "Doing this well can raise your grade for the first two activities up to " + Number(c).toFixed(1) + ".",

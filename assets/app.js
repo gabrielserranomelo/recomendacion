@@ -218,22 +218,26 @@
   function signinHTML() {
     const secs = UI.track === "10" ? ["10A", "10B", "10C"] : ["11A", "11B", "11C"], s = UI.signin;
     return `<div class="gate"><div class="gate-l"><a class="logo">Rec<span>.</span></a><p class="eyebrow">${esc(UI.brand)}</p><h1>${esc(UI.title)}</h1><p class="sub">${esc(UI.subtitle)}</p><div class="rulecard"><span>${ES ? "La regla" : "The rule"}</span><p>${esc(UI.rule)}</p></div></div>
-    <form id="sf" class="card"><h2>${esc(s.h)}</h2>
+    ${!CFG.api ? `<form id="sf" class="card"><h2>${esc(s.hOff || s.h)}</h2>
+      <label>${esc(s.name)}<input id="nm" autocomplete="name"></label>
+      <label>${esc(s.sec)}<select id="sec">${secs.map((x) => `<option>${x}</option>`).join("")}</select></label>
+      <button class="btn" type="button" id="offgo">${esc(s.start || s.offline)}${ICON.arrow}</button><p class="hint err" id="err"></p>
+      <p class="fine">${esc(s.local || "")}</p><p class="fine">${esc(UI.deadline)}</p>
+    </form></div>` : `<form id="sf" class="card"><h2>${esc(s.h)}</h2>
       <label>${esc(s.sec)}<select id="sec">${secs.map((x) => `<option>${x}</option>`).join("")}</select></label>
       <label>${esc(s.doc)}<input id="doc" inputmode="numeric" autocomplete="off" placeholder="10XXXXXXXX"></label>
       <button class="btn" type="submit">${esc(s.go)}${ICON.arrow}</button><p class="hint err" id="err"></p>
       <div id="off" hidden><label>${esc(s.name)}<input id="nm" autocomplete="name"></label><button class="ghost" type="button" id="offgo">${esc(s.offline)}</button></div>
       <p class="fine">${esc(UI.deadline)}</p>
-    </form></div>`;
+    </form></div>`}`;
   }
   function bindSignin() {
     const f = $("#sf"), err = $("#err"), s = UI.signin;
-    const off = () => { $("#off").hidden = false; };
-    if (!CFG.api) off();
+    const off = () => { const o = $("#off"); if (o) o.hidden = false; };
     const nm = $("#nm"); ["paste", "drop"].forEach((ev) => nm.addEventListener(ev, (e) => e.preventDefault()));
     $("#offgo").addEventListener("click", () => { const v = nm.value.trim(); if (words(v) < 2) { err.textContent = s.name; return; } S.who = { name: v, section: $("#sec").value, doc: null, cap: null }; S.t0 = S.t0 || new Date().toISOString(); AUTH = null; persist(); render(); });
     f.addEventListener("submit", async (e) => {
-      e.preventDefault(); if (!CFG.api) return; err.textContent = "…";
+      e.preventDefault(); if (!CFG.api) { $("#offgo").click(); return; } err.textContent = "…";
       try {
         const r = await fetch(CFG.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "login", doc: $("#doc").value, section: $("#sec").value }) });
         const j = await r.json();

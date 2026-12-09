@@ -22,7 +22,7 @@
     signin: { h: "Ingresa", sec: "Sección", doc: "Número de documento", go: "Entrar", offline: "Continuar sin ingresar",
       bad: "No te encontramos para esta recomendación. Revisa tu sección y tu número de documento. Si sigue mal, avisa a tu profesor.",
       net: "No se pudo conectar con el servidor. Puedes continuar sin ingresar: tu trabajo se guarda en este navegador y puedes descargar el PDF, pero tu profesor no verá tu avance.",
-      notready: "Esta página todavía no está abierta. Inténtalo más tarde.", name: "Tu nombre completo" },
+      notready: "Esta página todavía no está abierta. Inténtalo más tarde.", name: "Tu nombre completo", start: "Empezar", local: "Tu trabajo se guarda en este navegador, en este equipo. Usa el mismo equipo y navegador hasta que descargues tu PDF.", hOff: "Empieza aquí" },
     hello: (n) => "Hola, " + n.split(" ")[0] + ".",
     noPaste: "Aquí no se puede copiar ni pegar: escríbelo con tus propias palabras.",
     capLine: (c) => "Si lo haces bien, esta actividad puede subir tu nota de las dos primeras actividades hasta " + Number(c).toFixed(1).replace(".", ",") + ".",
